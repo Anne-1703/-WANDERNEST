@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Packages | WANDERNEST – Discover More. Experience Everything.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="wn-header" data-solid="true"></div>
+
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="images/banner-packages.jpg" alt="Luxury resort infinity pool overlooking the sea" class="img-cover">
+    </div>
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+      <div class="wn-breadcrumb">
+        <a href="index.html">Home</a> <i class="fa-solid fa-angle-right small"></i> <span>Tour Packages</span>
+      </div>
+      <h1>Curated Tour Packages</h1>
+      <p>Filter by domestic or international routes, budget, trip duration, category, and preferred travel date to find your perfect escape.</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-surface">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3">
+          <div class="filter-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0"><i class="fa-solid fa-sliders text-sunset me-2"></i>Filter Tours</h5>
+              <button type="button" id="pkgResetBtn" class="btn btn-link btn-sm text-decoration-none text-ocean p-0 fw-semibold">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-title" for="pkgSearch">Search Destination</label>
+              <input type="text" id="pkgSearch" class="form-control wn-input" placeholder="e.g. Bali, Swiss, Kerala">
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-title">Travel Type</label>
+              <div class="filter-pill-group">
+                <button type="button" class="filter-pill active" data-pkg-type="all">All</button>
+                <button type="button" class="filter-pill" data-pkg-type="international">International</button>
+                <button type="button" class="filter-pill" data-pkg-type="domestic">Domestic</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-title d-flex justify-content-between" for="pkgBudget">
+                <span>Max Budget</span>
+                <span class="text-sunset" id="pkgBudgetVal">$2,500</span>
+              </label>
+              <input type="range" class="form-range" id="pkgBudget" min="250" max="2500" step="50" value="2500">
+              <div class="d-flex justify-content-between small text-muted">
+                <span>$250</span><span>$2,500+</span>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-title" for="pkgDuration">Duration</label>
+              <select id="pkgDuration" class="form-select wn-select">
+                <option value="all">Any Duration</option>
+                <option value="short">Short (3–5 Days)</option>
+                <option value="medium">Classic (6–7 Days)</option>
+                <option value="long">Extended (8+ Days)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-title" for="pkgCategory">Experience Style</label>
+              <select id="pkgCategory" class="form-select wn-select">
+                <option value="all">All Styles</option>
+                <option value="Beaches">Beaches &amp; Islands</option>
+                <option value="Mountains">Mountains &amp; Scenic</option>
+                <option value="Culture">Culture &amp; Heritage</option>
+                <option value="Honeymoon">Honeymoon &amp; Luxury</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Coastal">Coastal &amp; Romance</option>
+                <option value="Nature">Nature &amp; Wellness</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-title" for="pkgDate">Preferred Travel Date</label>
+              <input type="date" id="pkgDate" class="form-control wn-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Column -->
+        <div class="col-lg-9">
+          <div class="bg-white rounded-4 p-3 px-4 border shadow-sm mb-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+            <span class="small text-muted" id="pkgCount">Loading packages...</span>
+            <div class="d-flex align-items-center gap-2">
+              <label for="pkgSort" class="small fw-semibold text-navy text-nowrap">Sort by:</label>
+              <select id="pkgSort" class="form-select form-select-sm wn-select" style="width:auto;">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="duration">Shortest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-4" id="pkgGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="wn-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => WN_PAGES.initPackages());</script>
+</body>
+</html>

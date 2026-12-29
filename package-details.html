@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package Details | WANDERNEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="wn-header" data-solid="true"></div>
+
+  <main style="padding-top: 108px;" class="pb-5 bg-surface">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mb-3">
+        <a href="index.html" class="text-ocean">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <a href="packages.html" class="text-ocean">Tour Packages</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span id="pdBreadcrumbName" class="text-navy fw-semibold">Package</span>
+      </div>
+
+      <!-- Heading -->
+      <div class="mb-4">
+        <span class="eyebrow mb-2" id="pdTypeBadge">International Tour</span>
+        <h1 class="section-title mb-2" id="pdTitle">Tour Package</h1>
+        <div class="d-flex flex-wrap gap-3 small fw-semibold text-body">
+          <span><i class="fa-solid fa-location-dot text-sunset me-1"></i> <span id="pdLocation"></span></span>
+          <span><i class="fa-regular fa-clock text-turquoise me-1"></i> <span id="pdDuration"></span></span>
+          <span><i class="fa-solid fa-users text-ocean me-1"></i> <span id="pdGroup"></span></span>
+          <span><i class="fa-solid fa-signal text-turquoise me-1"></i> <span id="pdDifficulty"></span></span>
+          <span><i class="fa-solid fa-star text-warning me-1"></i> <span id="pdRating"></span></span>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Main Content Column -->
+        <div class="col-lg-8">
+          <!-- Image Carousel -->
+          <div class="swiper details-gallery-main mb-2" id="pdMainSwiper">
+            <div class="swiper-wrapper" id="pdMainGallery"></div>
+            <div class="swiper-button-prev pd-prev text-white"></div>
+            <div class="swiper-button-next pd-next text-white"></div>
+            <div class="swiper-pagination pd-pag"></div>
+          </div>
+          <div class="swiper details-gallery-thumbs mb-4" id="pdThumbsSwiper">
+            <div class="swiper-wrapper" id="pdThumbGallery"></div>
+          </div>
+
+          <!-- Overview Card -->
+          <div class="bg-white rounded-4 p-4 border shadow-sm mb-4">
+            <h3 class="h4 mb-3"><i class="fa-solid fa-compass text-turquoise me-2"></i>Tour Overview</h3>
+            <p id="pdSummary" class="mb-4"></p>
+            <h5 class="h6 text-uppercase text-ocean fw-bold mb-3">Signature Highlights</h5>
+            <ul class="list-unstyled mb-0" id="pdHighlights"></ul>
+          </div>
+
+          <!-- Interactive Itinerary Accordion -->
+          <div class="bg-white rounded-4 p-4 border shadow-sm mb-4">
+            <h3 class="h4 mb-3"><i class="fa-solid fa-route text-sunset me-2"></i>Day-by-Day Itinerary</h3>
+            <div class="accordion wn-accordion" id="pdItinerary"></div>
+          </div>
+
+          <!-- Inclusions & Exclusions -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-6">
+              <div class="bg-white rounded-4 p-4 border shadow-sm h-100">
+                <h4 class="h5 mb-3 text-success"><i class="fa-solid fa-circle-check me-2"></i>What's Included</h4>
+                <ul class="list-unstyled small mb-0" id="pdInclusions"></ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="bg-white rounded-4 p-4 border shadow-sm h-100">
+                <h4 class="h5 mb-3 text-danger"><i class="fa-solid fa-circle-xmark me-2"></i>Not Included</h4>
+                <ul class="list-unstyled small mb-0" id="pdExclusions"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Booking Enquiry Column -->
+        <div class="col-lg-4">
+          <div class="booking-sticky-card">
+            <div class="d-flex justify-content-between align-items-end mb-3 pb-3 border-bottom">
+              <div>
+                <span class="pkg-price-old" id="pdOldPrice">$0</span>
+                <div class="pkg-price fs-2" id="pdUnitPrice">$0</div>
+                <small class="text-muted">per person (twin sharing)</small>
+              </div>
+              <span class="badge rounded-pill px-3 py-2" style="background:var(--sunset-soft); color:var(--sunset-dark);">Free Reschedule</span>
+            </div>
+
+            <form id="pdBookingForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-navy" for="pdDate">Select Travel Date *</label>
+                <input type="date" id="pdDate" class="form-control wn-input" required>
+                <div class="d-flex flex-wrap gap-1 mt-2" id="pdQuickDates"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-navy" for="pdGuests">Travelers</label>
+                <select id="pdGuests" class="form-select wn-select">
+                  <option value="1">1 Traveler</option>
+                  <option value="2" selected>2 Travelers</option>
+                  <option value="3">3 Travelers</option>
+                  <option value="4">4 Travelers</option>
+                  <option value="5">5 Travelers</option>
+                  <option value="6">6+ Travelers</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-navy" for="pdName">Full Name *</label>
+                <input type="text" id="pdName" class="form-control wn-input" placeholder="Your full name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-navy" for="pdEmail">Email Address *</label>
+                <input type="email" id="pdEmail" class="form-control wn-input" placeholder="you@example.com" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-navy" for="pdPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="pdPhone" class="form-control wn-input" placeholder="+1 555 019 2834" required>
+              </div>
+
+              <div class="price-summary-box d-flex justify-content-between align-items-center">
+                <span class="small fw-semibold text-ocean">Estimated Total</span>
+                <strong class="fs-4 text-navy font-display" id="pdTotalPrice">$0</strong>
+              </div>
+
+              <button type="submit" class="btn-wn btn-wn-sunset w-100 btn-wn-lg">
+                <i class="fa-regular fa-paper-plane"></i> Send Booking Enquiry
+              </button>
+              <p class="small text-muted text-center mt-3 mb-0">
+                <i class="fa-solid fa-shield-halved text-turquoise me-1"></i> Zero upfront payment. Advisor replies within 2 hrs.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Packages -->
+      <section class="pt-5 mt-4 border-top">
+        <h3 class="section-title fs-2 mb-4">You May Also Love</h3>
+        <div class="row g-4" id="pdRelated"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="wn-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => WN_PAGES.initPackageDetails());</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WANDERNEST – Discover More. Experience Everything.</title>
+  <meta name="description" content="Explore hand-crafted domestic and international tour packages, adventure experiences, and custom itineraries with Wandernest Travel.">
+
+  <!-- Fonts: Poppins & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 1. Navigation Bar -->
+  <div id="wn-header" data-solid="false"></div>
+
+  <!-- 2 & 3. Full-Screen Scenic Hero -->
+  <section class="hero-section">
+    <div class="hero-bg-media">
+      <img src="images/hero-main.jpg" alt="Aerial golden hour view of turquoise coastline and cliffside village" class="img-cover">
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-8">
+          <span class="eyebrow eyebrow-light" data-aos="fade-down">
+            <i class="fa-solid fa-compass text-sunset"></i> Curated Journeys Across 60+ Countries
+          </span>
+          <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+            Your Next <span>Adventure</span> Begins Here.
+          </h1>
+          <p class="hero-desc" data-aos="fade-up" data-aos-delay="180">
+            Discover hidden coastal coves, high Himalayan passes, and timeless international capitals. Hand-crafted itineraries, local insiders, and effortless booking—all in one place.
+          </p>
+          <div class="d-flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="260">
+            <a href="packages.html" class="btn-wn btn-wn-sunset btn-wn-lg">
+              <i class="fa-solid fa-earth-americas"></i> Explore Tour Packages
+            </a>
+            <a href="experiences.html" class="btn-wn btn-wn-outline-light btn-wn-lg">
+              <i class="fa-solid fa-play"></i> Adventure Experiences
+            </a>
+          </div>
+
+          <div class="hero-metrics" data-aos="fade-up" data-aos-delay="340">
+            <div class="hero-metric-item">
+              <strong>48,000+</strong>
+              <span>Happy Travelers</span>
+            </div>
+            <div class="hero-metric-item">
+              <strong>140+</strong>
+              <span>Curated Tours</span>
+            </div>
+            <div class="hero-metric-item">
+              <strong>4.9 / 5</strong>
+              <span>Average Guest Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 d-none d-lg-block" data-aos="zoom-in" data-aos-delay="320">
+          <div class="hero-float-card">
+            <div class="mini-thumb">
+              <img src="images/dest-maldives.jpg" alt="Maldives overwater villas featured escape" class="img-cover">
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge rounded-pill bg-warning text-dark">Deal of the Week</span>
+              <span class="small fw-bold"><i class="fa-solid fa-star text-warning me-1"></i>4.9</span>
+            </div>
+            <h5 class="text-white mb-1 fs-6">Maldives Lagoon Escape</h5>
+            <p class="small mb-3" style="color:rgba(255,255,255,0.8)">5 Days &middot; Overwater Villa &middot; Transfers</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <small class="d-block" style="opacity:0.7; text-decoration:line-through">$2,150</small>
+                <strong class="fs-5">$1,799</strong>
+              </div>
+              <a href="package-details.html?id=maldives-overwater-bliss" class="btn-wn btn-wn-sunset btn-wn-sm px-3">View Deal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-cue">
+      <span>Scroll to Explore</span>
+      <i class="fa-solid fa-arrow-down-long"></i>
+    </div>
+  </section>
+
+  <!-- 4. Floating Destination Search Panel -->
+  <section class="search-panel-wrapper">
+    <div class="container">
+      <div class="search-panel" data-aos="fade-up">
+        <div class="search-tabs" role="tablist">
+          <button type="button" class="search-tab-btn active" data-type="all"><i class="fa-solid fa-globe"></i> All Trips</button>
+          <button type="button" class="search-tab-btn" data-type="international"><i class="fa-solid fa-plane-departure"></i> International</button>
+          <button type="button" class="search-tab-btn" data-type="domestic"><i class="fa-solid fa-map-location-dot"></i> Domestic</button>
+        </div>
+
+        <form id="homeSearchForm">
+          <div class="row g-3 align-items-stretch">
+            <div class="col-lg-4 col-md-6">
+              <div class="search-field">
+                <label for="hsQuery"><i class="fa-solid fa-location-dot text-sunset"></i> Destination</label>
+                <input type="text" id="hsQuery" placeholder="Where do you want to go?">
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-6">
+              <div class="search-field">
+                <label for="hsDate"><i class="fa-regular fa-calendar text-turquoise"></i> Travel Date</label>
+                <input type="date" id="hsDate">
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="search-field">
+                <label for="hsBudget"><i class="fa-solid fa-wallet text-turquoise"></i> Max Budget</label>
+                <select id="hsBudget">
+                  <option value="all">Any Budget</option>
+                  <option value="500">Under $500</option>
+                  <option value="1000">Under $1,000</option>
+                  <option value="1800">Under $1,800</option>
+                  <option value="2500">Under $2,500</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="search-field">
+                <label for="hsDuration"><i class="fa-regular fa-clock text-turquoise"></i> Duration</label>
+                <select id="hsDuration">
+                  <option value="all">Any Length</option>
+                  <option value="short">3–5 Days</option>
+                  <option value="medium">6–7 Days</option>
+                  <option value="long">8+ Days</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 d-grid">
+              <button type="submit" class="btn-wn btn-wn-sunset h-100 rounded-4">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="search-quick-chips">
+          <span class="fw-semibold text-navy">Popular:</span>
+          <a href="packages.html?search=Santorini" class="search-chip">Santorini</a>
+          <a href="packages.html?search=Bali" class="search-chip">Bali</a>
+          <a href="packages.html?search=Maldives" class="search-chip">Maldives</a>
+          <a href="packages.html?search=Swiss" class="search-chip">Swiss Alps</a>
+          <a href="packages.html?search=Kerala" class="search-chip">Kerala</a>
+          <a href="packages.html?search=Ladakh" class="search-chip">Ladakh</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Popular Destinations (Swiper Carousel) -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+        <div data-aos="fade-right">
+          <span class="eyebrow"><i class="fa-solid fa-fire text-sunset"></i> Top Picks</span>
+          <h2 class="section-title mb-1">Popular Destinations</h2>
+          <p class="section-subtitle mb-0">Iconic islands, misty mountain valleys, and vibrant cultural gems loved by Wandernest travelers.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2" data-aos="fade-left">
+          <button type="button" class="swiper-nav-btn" id="destPrev" aria-label="Previous destination"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="swiper-nav-btn" id="destNext" aria-label="Next destination"><i class="fa-solid fa-chevron-right"></i></button>
+          <a href="destinations.html" class="btn-wn btn-wn-outline btn-wn-sm ms-2">View All</a>
+        </div>
+      </div>
+
+      <div class="swiper pb-5" id="homeDestSwiper">
+        <div class="swiper-wrapper" id="homeDestWrapper"></div>
+        <div class="swiper-pagination" id="destPagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Trending Travel Packages -->
+  <section class="section-pad bg-surface">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="eyebrow eyebrow-sunset"><i class="fa-solid fa-bolt"></i> Most Booked This Season</span>
+        <h2 class="section-title">Trending Travel Packages</h2>
+        <p class="section-subtitle mx-auto">All-inclusive hand-picked itineraries combining boutique stays, curated excursions, and transparent pricing.</p>
+      </div>
+
+      <div class="row g-4" id="homeTrendingGrid"></div>
+
+      <div class="text-center mt-5" data-aos="fade-up">
+        <a href="packages.html" class="btn-wn btn-wn-navy btn-wn-lg">
+          Explore All 12+ Packages <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Domestic & International Travel Categories -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Travel Your Way</span>
+        <h2 class="section-title">Domestic &amp; International Escapes</h2>
+        <p class="section-subtitle mx-auto">Whether you crave a quick weekend retreat close to home or a bucket-list voyage overseas, we craft both seamlessly.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="category-split-card">
+            <img src="images/cat-domestic.jpg" alt="Iconic Taj Mahal sunrise reflection representing Domestic India travel" loading="lazy">
+            <div class="category-split-overlay"></div>
+            <div class="category-split-content">
+              <span class="eyebrow eyebrow-light mb-2"><i class="fa-solid fa-map-pin"></i> Domestic Journeys</span>
+              <h3>Soulful Local Discoveries</h3>
+              <p>From Kerala's palm-lined houseboats and Rajasthan's royal forts to snow-clad Ladakh passes and coral Andaman shores.</p>
+              <div class="category-pills">
+                <span>Kerala</span>
+                <span>Ladakh</span>
+                <span>Jaipur</span>
+                <span>Goa</span>
+                <span>Andaman</span>
+              </div>
+              <a href="packages.html?type=domestic" class="btn-wn btn-wn-turquoise">
+                Browse Domestic Tours <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="category-split-card">
+            <img src="images/cat-international.jpg" alt="Aerial Mediterranean sunset coast representing International travel" loading="lazy">
+            <div class="category-split-overlay"></div>
+            <div class="category-split-content">
+              <span class="eyebrow eyebrow-light mb-2"><i class="fa-solid fa-plane-departure"></i> International Getaways</span>
+              <h3>Iconic Global Horizons</h3>
+              <p>Sail across Greek calderas, wake above turquoise Maldives reefs, ride Swiss panoramic trains, and wander Kyoto's ancient lanes.</p>
+              <div class="category-pills">
+                <span>Santorini</span>
+                <span>Maldives</span>
+                <span>Bali</span>
+                <span>Swiss Alps</span>
+                <span>Kyoto</span>
+              </div>
+              <a href="packages.html?type=international" class="btn-wn btn-wn-sunset">
+                Browse International Tours <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Adventure Experiences -->
+  <section class="section-pad bg-surface">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+        <div data-aos="fade-right">
+          <span class="eyebrow eyebrow-sunset"><i class="fa-solid fa-mountain-sun"></i> Go Beyond Sightseeing</span>
+          <h2 class="section-title mb-1">Adventure Experiences</h2>
+          <p class="section-subtitle mb-0">High-altitude trekking, starry alpine camps, barefoot beaches, and exhilarating wildlife safaris.</p>
+        </div>
+        <a href="experiences.html" class="btn-wn btn-wn-outline btn-wn-sm" data-aos="fade-left">All 8 Experiences <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="row g-4" id="homeExpGrid"></div>
+    </div>
+  </section>
+
+  <!-- 9. Why Travel With Us -->
+  <section class="section-pad why-section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-award text-turquoise"></i> The Wandernest Promise</span>
+        <h2 class="section-title">Why Travel With Us</h2>
+        <p class="section-subtitle mx-auto">Thoughtfully designed journeys backed by genuine human care, verified stays, and complete peace of mind.</p>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-route"></i></div>
+            <h4>Hand-Crafted Itineraries</h4>
+            <p>Every route is personally scouted by our destination designers to blend icons with unhurried hidden gems.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="80">
+          <div class="why-card accent-sunset">
+            <div class="why-icon"><i class="fa-solid fa-tags"></i></div>
+            <h4>Transparent Best Value</h4>
+            <p>Honest upfront pricing with zero hidden fees, flexible payment plans, and best-value boutique partnerships.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="160">
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h4>24/7 Trip Concierge</h4>
+            <p>Real travel experts available on WhatsApp and phone across every time zone throughout your entire journey.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="240">
+          <div class="why-card accent-sunset">
+            <div class="why-icon"><i class="fa-solid fa-shield-heart"></i></div>
+            <h4>Safe &amp; Flexible Booking</h4>
+            <p>Verified local guides, free date rescheduling options, and comprehensive on-ground safety protocols.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip" data-aos="zoom-in">
+        <div class="row g-3">
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number" data-count-to="48000" data-suffix="+">0</div>
+            <div class="stat-label">Happy Explorers</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number" data-count-to="64" data-suffix="+">0</div>
+            <div class="stat-label">Countries Covered</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number" data-count-to="140" data-suffix="+">0</div>
+            <div class="stat-label">Curated Packages</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number" data-count-to="4.9" data-decimals="1" data-suffix="★">0</div>
+            <div class="stat-label">Verified Guest Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Featured Itineraries -->
+  <section class="section-pad bg-surface">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+        <div data-aos="fade-right">
+          <span class="eyebrow"><i class="fa-solid fa-calendar-days text-ocean"></i> Day-by-Day Blueprints</span>
+          <h2 class="section-title mb-1">Featured Itineraries</h2>
+          <p class="section-subtitle mb-0">Peek inside our most-loved multi-day plans—click "Full Plan" for the interactive day-by-day accordion.</p>
+        </div>
+        <a href="packages.html" class="btn-wn btn-wn-navy btn-wn-sm" data-aos="fade-left">See All Plans</a>
+      </div>
+
+      <div class="row g-4" id="homeItineraryGrid"></div>
+    </div>
+  </section>
+
+  <!-- 11. Customer Testimonials -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-heart text-sunset"></i> Traveler Stories</span>
+        <h2 class="section-title">What Our Travelers Say</h2>
+        <p class="section-subtitle mx-auto">Real adventures from honeymooners, families, solo explorers, and mountain crews who traveled with Wandernest.</p>
+      </div>
+
+      <div class="swiper pb-5" id="homeTestSwiper">
+        <div class="swiper-wrapper" id="homeTestWrapper"></div>
+        <div class="swiper-pagination" id="testPagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Travel Inspiration Blog -->
+  <section class="section-pad bg-surface">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+        <div data-aos="fade-right">
+          <span class="eyebrow eyebrow-sunset"><i class="fa-solid fa-book-open"></i> Stories &amp; Guides</span>
+          <h2 class="section-title mb-1">Travel Inspiration Blog</h2>
+          <p class="section-subtitle mb-0">Packing checklists, street food trails, hidden temples, and insider planning tips from our explorers.</p>
+        </div>
+        <a href="blog.html" class="btn-wn btn-wn-outline btn-wn-sm" data-aos="fade-left">Read All Stories</a>
+      </div>
+
+      <div class="row g-4" id="homeBlogGrid"></div>
+    </div>
+  </section>
+
+  <!-- 13. Newsletter Subscription Section -->
+  <section class="newsletter-section">
+    <div class="newsletter-bg">
+      <img src="images/cta-banner.jpg" alt="Sunset over turquoise Maldives lagoon with wooden resort pier" class="img-cover" loading="lazy">
+    </div>
+    <div class="newsletter-overlay"></div>
+    <div class="container">
+      <div class="newsletter-box" data-aos="zoom-in">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <span class="eyebrow eyebrow-light mb-2"><i class="fa-regular fa-envelope"></i> Insider Travel Club</span>
+            <h2 class="text-white mb-2">Get Secret Deals &amp; Fresh Itineraries</h2>
+            <p class="mb-0" style="color:rgba(255,255,255,0.88)">Join 25,000+ wanderers receiving monthly seasonal guides, flash flight deals, and $100 off your first international trip.</p>
+          </div>
+          <div class="col-lg-6">
+            <form class="wn-newsletter-form newsletter-form">
+              <input type="email" placeholder="Enter your email address..." aria-label="Email address" required>
+              <button type="submit" class="btn-wn btn-wn-sunset">
+                Subscribe <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+            <small class="d-block mt-2 ms-2" style="color:rgba(255,255,255,0.75)"><i class="fa-solid fa-lock me-1"></i> Zero spam. Unsubscribe anytime in one click.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Footer -->
+  <div id="wn-footer"></div>
+
+  <!-- Vendor JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- App JS -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => WN_PAGES.initHome());</script>
+</body>
+</html>
